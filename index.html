@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MSKV • Search</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <header>
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.88L18.18 22 12 18.77 5.82 22 7 14.15l-5-4.88 6.91-1.01L12 2z" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <h1>MSKV</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" role="search" aria-label="MSKV Search">
+      <h2 class="title">Find anything, beautifully ✨</h2>
+      <p class="subtitle">Type your query below and press Enter or click Search.</p>
+
+      <form class="search" action="https://google.com/search" method="get">
+        <div class="field">
+          <label for="q" class="visually-hidden">Search</label>
+          <input id="q" name="q" type="search" placeholder="Search..." autocomplete="on" required />
+        </div>
+        <button class="btn" type="submit" aria-label="Search">Search</button>
+      </form>
+
+      <p class="subtitle" style="margin-top:18px">
+        <span class="kbd">Tip: Press <kbd>Enter</kbd> to search</span>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    All right received • © <span id="year"></span> MSKV
+  </footer>
+
+  <style>
+    /* a11y helpers */
+    .visually-hidden{ position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+  </style>
+
+  <script>
+    // Set current year and focus input on load
+    document.getElementById('year').textContent = new Date().getFullYear();
+    window.addEventListener('load', () => {
+      const input = document.getElementById('q');
+      if (input) input.focus();
+    });
+  </script>
+</body>
+</html>
